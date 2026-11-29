@@ -14,6 +14,10 @@
   const SENSITIVE_SHIFT = 75; // stricter thresholds when vulnerable people live at home
   const BASE_POINTS = 10;
   const FIX_DAYS = 5;
+  const MAX_ID_LENGTH = 40;
+  const MAX_SAVED_TASKS = 20;
+  const AIR_API = "https://air-quality-api.open-meteo.com/v1/air-quality";
+  const GEO_API = "https://geocoding-api.open-meteo.com/v1/search";
   const HOUSEHOLD_KEYS = Object.freeze(["children", "elderly", "respiratory", "pregnant"]);
   const ANSWER_FACTOR = Object.freeze({ yes: 1, sometimes: 0.5, no: 0 });
 
@@ -213,9 +217,59 @@
     return parts.join(" ");
   }
 
+  /** @param {unknown} list @returns {string[]} short string ids only, capped to a safe length */
+  function sanitizeDoneIds(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter((id) => typeof id === "string" && id.length < MAX_ID_LENGTH).slice(0, MAX_SAVED_TASKS);
+  }
+
+  /** Validate anything read from storage and return a complete, safe app state. */
+  function sanitizeState(raw) {
+    const src = raw !== null && typeof raw === "object" ? raw : {};
+    return {
+      aqi: isValidAqi(src.aqi) ? src.aqi : null,
+      household: normaliseHousehold(src.household),
+      answers: sanitizeAnswers(src.answers),
+      done: sanitizeDoneIds(src.done),
+    };
+  }
+
+  /** Interpret the raw text of the AQI field. @returns {{status:"empty"|"valid"|"invalid",value:number|null}} */
+  function parseAqiInput(raw) {
+    const text = String(raw ?? "").trim();
+    if (text === "") return { status: "empty", value: null };
+    const n = Number(text);
+    return isValidAqi(n) ? { status: "valid", value: n } : { status: "invalid", value: null };
+  }
+
+  /** Whole-number AQI (clamped to 0..500) from an Open-Meteo air quality response, or null. */
+  function parseAirResponse(data) {
+    const value = data && data.current ? data.current.us_aqi : undefined;
+    if (typeof value !== "number" || !Number.isFinite(value)) return null;
+    return Math.min(MAX_AQI, Math.max(0, Math.round(value)));
+  }
+
+  /** @returns {string|null} live AQI request URL, or null for non-finite coordinates */
+  function buildAirUrl(lat, lon) {
+    return Number.isFinite(lat) && Number.isFinite(lon) ? `${AIR_API}?latitude=${lat}&longitude=${lon}&current=us_aqi` : null;
+  }
+
+  /** @returns {string|null} city search URL, or null for an empty name */
+  function buildGeoUrl(name) {
+    const query = String(name ?? "").trim();
+    return query ? `${GEO_API}?count=1&name=${encodeURIComponent(query)}` : null;
+  }
+
+  /** Add or remove an id from a list without mutating it. */
+  function toggleId(list, id, on) {
+    const rest = list.filter((x) => x !== id);
+    return on ? [...rest, id] : rest;
+  }
+
   return {
     MAX_AQI, BANDS, AREAS, QUESTIONS, HOUSEHOLD_KEYS, SEVERITY,
     isValidAqi, getBand, normaliseHousehold, isSensitive, effectiveAqi, getVerdicts,
     sanitizeAnswers, scoreAudit, areaScores, priorityFixes, grade, buildChallenge, challengeProgress, summaryText,
+    sanitizeDoneIds, sanitizeState, parseAqiInput, parseAirResponse, buildAirUrl, buildGeoUrl, toggleId,
   };
 });

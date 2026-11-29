@@ -81,3 +81,8 @@ legend{font-weight:700;padding-inline:.3rem}
 footer{padding:2rem 0;color:var(--muted);font-size:.88rem}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+input[type=checkbox],input[type=radio]{width:1.25rem;height:1.25rem;accent-color:var(--brand);flex:none}
+.btn,.opt,.check{min-height:44px}
+.tasks input{margin-top:.2rem}
+.opt label,.check,.tasks label{cursor:pointer}
+input[aria-invalid=true]{border-color:var(--stop);outline:2px solid var(--stop)}

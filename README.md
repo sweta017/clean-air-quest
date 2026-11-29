@@ -29,6 +29,8 @@ npm test
 ```
 The suite covers AQI bands and validation, household strictness, verdict monotonicity across AQI 0 to 500, audit scoring, priority ranking, challenge generation and progress, input sanitising, plus static checks for accessibility (language, landmarks, skip link, labels), security (CSP, no inline code, no innerHTML/eval, approved hosts only), CSS support for focus, dark mode and reduced motion, and repo size.
 
+`npm run coverage` prints test coverage (about 99% of the logic). After `npm install`, `npm run lint` runs ESLint. See `docs/ARCHITECTURE.md` and `CONTRIBUTING.md` for how the code is organised.
+
 ## Security and privacy
 - Content-Security-Policy allows only same-origin scripts and styles, and requests to Open-Meteo.
 - The UI builds elements with text only, never HTML strings.

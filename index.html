@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#3730a3">
 <meta name="description" content="Clean Air Quest: a family plan to beat winter smog with low-emission routines and indoor air hacks.">
 <title>Clean Air Quest – Urban Air Quality Assistant for families</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌫️%3C/text%3E%3C/svg%3E">
@@ -33,9 +34,9 @@
     </div>
   </section>
 
-  <section id="today" class="section">
+  <section id="today" class="section" aria-labelledby="today-title">
     <div class="wrap">
-      <h2>Today's air, today's rules</h2>
+      <h2 id="today-title">Today's air, today's rules</h2>
       <p class="lead">Enter the AQI or load it live. The verdicts get stricter when vulnerable family members are at home.</p>
       <div class="grid-2">
         <div class="panel">
@@ -49,7 +50,7 @@
           </div>
           <div class="field">
             <label for="aqi-input">Current AQI (0 to 500)</label>
-            <input id="aqi-input" type="number" min="0" max="500" inputmode="numeric" placeholder="Auto-filled, or type it">
+            <input id="aqi-input" type="number" min="0" max="500" inputmode="numeric" aria-describedby="live-status" placeholder="Auto-filled, or type it">
           </div>
           <p id="live-status" class="status" role="status" aria-live="polite"></p>
           <fieldset>
@@ -66,9 +67,9 @@
     </div>
   </section>
 
-  <section id="audit" class="section alt">
+  <section id="audit" class="section alt" aria-labelledby="audit-title">
     <div class="wrap">
-      <h2>Home air audit</h2>
+      <h2 id="audit-title">Home air audit</h2>
       <p class="lead">Twelve quick questions across kitchen, home air, health habits, travel and community. Answers are saved on this device only.</p>
       <div class="grid-2 audit-grid">
         <form id="audit-form" class="questions" aria-label="Home air audit questions"></form>
@@ -86,9 +87,9 @@
     </div>
   </section>
 
-  <section id="quest" class="section">
+  <section id="quest" class="section" aria-labelledby="quest-title">
     <div class="wrap">
-      <h2>Your 7-day clean-air quest</h2>
+      <h2 id="quest-title">Your 7-day clean-air quest</h2>
       <p class="lead">Five fixes picked from your weakest areas, a family pledge, then a retake. Tick them off to earn points.</p>
       <div class="panel">
         <p id="challenge-text" class="grade">0 of 7 done</p>
@@ -104,9 +105,9 @@
     </div>
   </section>
 
-  <section id="myths" class="section alt">
+  <section id="myths" class="section alt" aria-labelledby="myths-title">
     <div class="wrap">
-      <h2>Smog myths, busted</h2>
+      <h2 id="myths-title">Smog myths, busted</h2>
       <div class="myths">
         <article class="panel"><h3>Myth: indoor plants clean smog</h3><p>At home scale they remove very little PM2.5. Sealing gaps, filtering and removing sources work far better.</p></article>
         <article class="panel"><h3>Myth: any mask will do</h3><p>Cloth and surgical masks filter little fine dust. A snug N95 or FFP2 does much more, but only if it seals.</p></article>
