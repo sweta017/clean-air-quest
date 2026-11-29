@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Clean Air Quest: a family plan to beat winter smog with low-emission routines and indoor air hacks.">
+<title>Clean Air Quest – Urban Air Quality Assistant for families</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌫️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav aria-label="Main">
+    <strong class="brand">🌫️ Clean Air Quest</strong>
+    <a href="#today">Today</a><a href="#audit">Home audit</a><a href="#quest">7-day quest</a><a href="#myths">Myths</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Turn smog season into a family clean-air quest.</h1>
+      <p class="lead">Check today's air, audit your home in two minutes, and follow a seven-day plan of low-emission routines and indoor air hacks built around your family.</p>
+      <ol class="steps">
+        <li><b>1. Check today</b><span>See what is safe for kids, elders and everyone else.</span></li>
+        <li><b>2. Audit your home</b><span>Get a Home Air Score and your three biggest fixes.</span></li>
+        <li><b>3. Take the quest</b><span>Seven small daily actions, with points and progress.</span></li>
+      </ol>
+      <a class="btn btn-primary" href="#today">Start with today's air</a>
+      <noscript><p class="note">This app needs JavaScript to build your plan.</p></noscript>
+    </div>
+  </section>
+
+  <section id="today" class="section">
+    <div class="wrap">
+      <h2>Today's air, today's rules</h2>
+      <p class="lead">Enter the AQI or load it live. The verdicts get stricter when vulnerable family members are at home.</p>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="field">
+            <label for="city-input">City</label>
+            <input id="city-input" type="text" autocomplete="off" placeholder="e.g. Delhi, Lucknow, Jaipur">
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="btn-city">Search city</button>
+            <button type="button" class="btn" id="btn-geo">📍 Use my location</button>
+          </div>
+          <div class="field">
+            <label for="aqi-input">Current AQI (0 to 500)</label>
+            <input id="aqi-input" type="number" min="0" max="500" inputmode="numeric" placeholder="Auto-filled, or type it">
+          </div>
+          <p id="live-status" class="status" role="status" aria-live="polite"></p>
+          <fieldset>
+            <legend>Who is at home?</legend>
+            <label class="check"><input type="checkbox" name="household" value="children"> Children under 12</label>
+            <label class="check"><input type="checkbox" name="household" value="elderly"> Elderly (60+)</label>
+            <label class="check"><input type="checkbox" name="household" value="respiratory"> Asthma, heart or lung condition</label>
+            <label class="check"><input type="checkbox" name="household" value="pregnant"> Pregnant member</label>
+          </fieldset>
+        </div>
+        <div id="today-card" class="panel result"></div>
+      </div>
+      <div id="verdicts" class="verdicts" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="audit" class="section alt">
+    <div class="wrap">
+      <h2>Home air audit</h2>
+      <p class="lead">Twelve quick questions across kitchen, home air, health habits, travel and community. Answers are saved on this device only.</p>
+      <div class="grid-2 audit-grid">
+        <form id="audit-form" class="questions" aria-label="Home air audit questions"></form>
+        <aside class="panel score-panel" aria-live="polite">
+          <h3>Your Home Air Score</h3>
+          <div id="score-ring" class="ring"><div class="ring-inner"><span id="score-value" class="score-number">0</span><span class="small">out of 100</span></div></div>
+          <p id="score-grade" class="grade">Answer the questions</p>
+          <p id="score-answered" class="small">0 of 12 answered</p>
+          <h4>By area</h4>
+          <ul id="areas" class="areas"></ul>
+          <h4>Your top fixes</h4>
+          <ol id="fixes" class="fixes"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="quest" class="section">
+    <div class="wrap">
+      <h2>Your 7-day clean-air quest</h2>
+      <p class="lead">Five fixes picked from your weakest areas, a family pledge, then a retake. Tick them off to earn points.</p>
+      <div class="panel">
+        <p id="challenge-text" class="grade">0 of 7 done</p>
+        <div id="challenge-bar" class="bar big" role="progressbar" aria-label="Quest progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="challenge-fill" class="fill"></span></div>
+        <p id="challenge-points" class="small">0 points</p>
+        <ul id="challenge-list" class="tasks"></ul>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="btn-share">Share my progress</button>
+          <button type="button" class="btn" id="btn-reset">Start over</button>
+        </div>
+        <p id="share-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="myths" class="section alt">
+    <div class="wrap">
+      <h2>Smog myths, busted</h2>
+      <div class="myths">
+        <article class="panel"><h3>Myth: indoor plants clean smog</h3><p>At home scale they remove very little PM2.5. Sealing gaps, filtering and removing sources work far better.</p></article>
+        <article class="panel"><h3>Myth: any mask will do</h3><p>Cloth and surgical masks filter little fine dust. A snug N95 or FFP2 does much more, but only if it seals.</p></article>
+        <article class="panel"><h3>Myth: keep windows shut all day</h3><p>Cooking fumes and stale air build up. Air the home briefly at the cleanest hour, then close up.</p></article>
+        <article class="panel"><h3>Myth: clear sky means clean air</h3><p>Fine particles can be high even when the sky looks fine. Check the AQI instead of the view.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>General guidance only, not medical advice. People with heart or lung disease should follow their doctor's plan.</p>
+    <p>Live data from Open-Meteo (US AQI scale, close to but not identical with India's CPCB scale). The app stores nothing on a server.</p>
+  </div>
+</footer>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

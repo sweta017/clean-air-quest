@@ -1,0 +1,12 @@
+{
+  "name": "clean-air-quest",
+  "version": "1.0.0",
+  "description": "Urban Air Quality Assistant: a family clean-air quest with low-emission routines and indoor air hacks for winter smog.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8000"
+  },
+  "engines": { "node": ">=18" }
+}
